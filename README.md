@@ -1,6 +1,43 @@
 # UniFind
 
+[![UniFind CI](https://github.com/uvinN20/unifind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/uvinN20/unifind/actions/workflows/ci.yml)
+
 A web application where university students report lost and found items on campus, search what others have reported, submit claims, and track recovery status. Administrators manage users, reports and claims from an admin area.
+
+![UniFind browse reports page showing search filters and sample lost-and-found reports](docs/browse-reports.png)
+
+*UniFind running locally with demo data.*
+
+## Docker quick start
+
+Requires Docker Desktop (or Docker Engine with the Compose plugin).
+
+```bash
+git clone https://github.com/uvinN20/unifind.git
+cd unifind
+docker compose up --build
+```
+
+Open **http://localhost:8080**.
+
+An admin account is created automatically on first start:
+
+| Email | Password |
+| --- | --- |
+| admin@unifind.lk | Admin@12345 |
+
+Change these in `.env` before deploying anywhere public.
+
+Useful commands:
+
+```bash
+docker compose logs -f backend                       # follow API logs
+docker compose exec backend npm run seed:demo        # add demo students and sample reports
+docker compose down                                  # stop (data is kept in volumes)
+docker compose down -v                               # stop and delete the database and photos
+```
+
+Demo students created by `seed:demo`: `nimali@student.lk` and `kasun@student.lk`, password `Student@123`.
 
 **Module:** DevOps Engineering  **Group:** 44
 
@@ -60,36 +97,6 @@ unifind/
 ├── docker-compose.dev.yml   MongoDB only, for local development
 └── .env.example
 ```
-
-## Run everything with Docker (recommended)
-
-Requires Docker Desktop (or Docker Engine with the Compose plugin).
-
-```bash
-cp .env.example .env        # optional: change secrets and the admin password
-docker compose up --build
-```
-
-Open **http://localhost:8080**.
-
-An admin account is created automatically on first start:
-
-| Email | Password |
-| --- | --- |
-| admin@unifind.lk | Admin@12345 |
-
-Change these in `.env` before deploying anywhere public.
-
-Useful commands:
-
-```bash
-docker compose logs -f backend                       # follow API logs
-docker compose exec backend npm run seed:demo        # add demo students and sample reports
-docker compose down                                  # stop (data is kept in volumes)
-docker compose down -v                               # stop and delete the database and photos
-```
-
-Demo students created by `seed:demo`: `nimali@student.lk` and `kasun@student.lk`, password `Student@123`.
 
 ## Run locally without Docker for the app
 
