@@ -198,3 +198,8 @@ Both Dockerfiles automatically use `npm ci` once a `package-lock.json` exists. I
 - **Persistent data.** Database files and uploaded photos live in named volumes.
 - **Privacy.** Contact details of a reporter are only returned to the owner, admins, and a claimant whose claim was approved.
 - **Non-root API container.** The backend image runs as the unprivileged `node` user.
+## CI/CD Pipeline
+
+UniFind uses Jenkins for automated testing, Docker image
+building, Docker Hub publishing and deployment to Microsoft
+Azure infrastructure provisioned using Terraform.
