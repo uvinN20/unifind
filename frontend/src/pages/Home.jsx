@@ -22,7 +22,7 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <h1>Lost it on campus? </h1>
+            <h1>Lost it on campus? We are Unifind </h1>
             <p className="lead">
               UniFind is where students report lost and found items, search what others have handed in, and claim
               belongings back.
