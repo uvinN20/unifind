@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars on a trusted machine, then edit.
+location            = "southeastasia"
+vm_size             = "Standard_B2ls_v2"
+admin_username      = "azureuser"
+ssh_public_key_path = "~/.ssh/unifind_azure.pub"
+# Documentation-only placeholder. Replace with trusted public egress IP.
+ssh_source_cidr     = "192.0.2.10/32"
